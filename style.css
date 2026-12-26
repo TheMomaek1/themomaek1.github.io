@@ -204,6 +204,9 @@ figcaption::before {
 figcaption.plain { padding-left: 0; }
 figcaption.plain::before { content: none; }
 
+.ring figure { grid-column: 7 / 13; grid-row: 1; margin-right: -2vw; }
+.ring .text { grid-column: 1 / 7; grid-row: 1; align-self: center; }
+
 .bamboo figure { grid-column: 1 / 7; margin-left: -2vw; }
 .bamboo .text { grid-column: 7 / 13; padding-top: clamp(3rem, 14vw, 13rem); }
 .bamboo figcaption { margin-left: 2vw; }
@@ -248,6 +251,8 @@ figcaption.plain::before { content: none; }
 .gaze { --beat: 0.34s; }
 .gaze .draw { transition: stroke-dashoffset 0.16s linear calc(var(--i) * var(--beat) - 0.16s); }
 .gaze .pop { transition: opacity 0.12s linear calc(var(--i) * var(--beat)); }
+
+.pulse .draw { transition: stroke-dashoffset 3.4s linear; }
 
 .pairs { --beat: 0.11s; }
 .pairs .pop { transition: opacity 0.1s linear calc(var(--i) * var(--beat)); }
@@ -361,7 +366,7 @@ footer .shore {
   .leaf .text { order: 1; padding: 0; margin: 0; }
   .leaf figure { order: 2; }
 
-  .bamboo figure { margin: 0; }
+  .ring figure, .bamboo figure { margin: 0; }
   .bamboo figcaption { margin-left: 0; }
   .mirror figure { margin: 0 calc(-0.5 * var(--edge)); }
   .mirror figcaption { margin-left: calc(0.5 * var(--edge)); }

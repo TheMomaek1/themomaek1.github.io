@@ -35,7 +35,7 @@ python art/paint.py          # every painting
 python art/paint.py plum     # only one
 ```
 
-Each painting has a `seed` in `art/paint.py`. A new seed gives a different painting in the same hand. The red lines on the bamboo, the fan and the plum branch are SVG in `index.html`; if you repaint one of those, move its lines to match the points in `art/marks.json`.
+Each painting has a `seed` in `art/paint.py`. A new seed gives a different painting in the same hand. The red lines on the ring, the bamboo, the fan and the plum branch are SVG in `index.html`; if you repaint one of those, move its lines to match the points in `art/marks.json`.
 
 | Path | What it holds |
 | --- | --- |

@@ -8,6 +8,7 @@ Pictures land in assets/ink/. Change a seed to get a different painting in the
 same hand. Points that the page draws on in red are written to art/marks.json.
 """
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -366,6 +367,30 @@ def mirror(seed=21):
     mark('mirror', {'size': [S, S], 'line': line, 'ridge': [[a, round(b)] for a, b in peaks]})
 
 
+# --------------------------------------------------------------------- ring
+def ring(seed=11):
+    """One circle in one breath: set down wet at the lower left, lifted off dry."""
+    S, c, r = 1400, 700, 520
+    rng = np.random.default_rng(seed)
+    ink = sheet(S, S)
+    a = np.radians(np.linspace(128, 128 + 338, 60))
+    rr = r + 9 * noise1(60, 22, rng, 2) - np.linspace(0, 26, 60)
+    path = np.c_[c + rr * np.cos(a), c + rr * np.sin(a) * .975]
+    # The loaded brush all the way round, then the wet ink it left where it was set down.
+    stroke(ink, path, [54, 78, 70, 58, 64, 54, 24], rng, tone=.86, dry=.52, pool=.04, rough=.16, load=.25, cut=True)
+    stroke(ink, path[:34], [50, 76, 70, 60, 40], rng, tone=.80, dry=.46, pool=.04, rough=.16, load=.55, cut=True)
+    stroke(ink, path[:13], [48, 74, 70, 44], rng, tone=.62, dry=.36, pool=.06, rough=.18, load=.7, soft=3, cut=True)
+    for _ in range(16):
+        t = rng.uniform(math.radians(128), math.radians(300))
+        d = r + rng.choice([-1, 1]) * rng.uniform(92, 150)
+        s = rng.uniform(1.5, 6)
+        dab(ink, c + d * math.cos(t), c + d * math.sin(t), s, s * rng.uniform(.7, 1), rng, tone=.6)
+    finish(ink, rng)
+    export(ink, OUT / 'ring.webp', (1200, 1200))
+    preview(ink, HERE / '.preview-ring.jpg', size=(1000, 1000))
+    mark('ring', {'size': [S, S], 'centre': [c, c], 'radius': r})
+
+
 # --------------------------------------------------------------------- plum
 
 def blossom(ink, x, y, r, rng, tone=.75, side=None):
@@ -681,7 +706,7 @@ def seal(seed=8):
     im.resize((284, 124), Image.LANCZOS).save(OUT / 'stone.webp', quality=80, alpha_quality=80, method=6)
 
 
-ALL = {f.__name__: f for f in (seal, paper, landscape, bamboo, pond, fish, mirror, plum, audience, shore, riverbank)}
+ALL = {f.__name__: f for f in (seal, paper, landscape, bamboo, pond, fish, mirror, ring, plum, audience, shore, riverbank)}
 
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
