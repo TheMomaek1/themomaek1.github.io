@@ -135,9 +135,9 @@
         </figure>
         <div class="text">
           <h3>BERT’s hidden states give the text away</h3>
-          <p class="when">December 2025</p>
+          <p class="when">December 2025, rebuilt December 2026</p>
           <p>A language model turns words into vectors, and those vectors are often treated as if nobody could read them. I trained probes to turn BERT-base’s hidden states back into the words that went in.</p>
-          <p>They recovered 99.998% of tokens. Anyone who keeps embeddings in a vector database is keeping something very close to the original text.</p>
+          <p>On 1.4 million tokens from Wikipedia articles kept out of training, they recovered every token from the fifth of BERT’s 12 layers, and 99.97% from the last. Anyone who keeps these vectors, one for each token, is keeping something very close to the original text. <a href="https://github.com/TheMomaek1/bert-token-identifiability">See the code on GitHub</a></p>
         </div>
       </article>
 
