@@ -32,4 +32,4 @@ Each painting has a `seed` in `art/paint.py`. A new seed gives a different paint
 | `js/soak.js` | The opening, where the landscape soaks into the page |
 | `js/swim.js` | The carp and the tracker that follows it |
 
-The fonts are Kaisei Tokumin and Alegreya Sans, both under the SIL Open Font License (see `assets/fonts`).
+The fonts are Kaisei Tokumin, Alegreya Sans and, for the signature, Ma Shan Zheng, all under the SIL Open Font License (see `assets/fonts`).

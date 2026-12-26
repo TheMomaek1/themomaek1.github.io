@@ -590,38 +590,61 @@ def paper(seed=6):
 
 # --------------------------------------------------------------------- seal
 
-def seal(seed=3):
-    """The artist's seal: J and Q cut out of cinnabar, in even strokes of a knife."""
-    S = 640
+# Knife strokes on a 640 grid. A name seal is read from the top right: 曲 fills
+# the right column, 俊 stands over 吉 in the left one.
+NAME = [(30, [(381, 196), (537, 196)]), (30, [(381, 364), (537, 364)]), (30, [(381, 533), (537, 533)]),
+        (30, [(381, 196), (381, 533)]), (30, [(537, 196), (537, 533)]),
+        (30, [(433, 107), (433, 533)]), (30, [(485, 107), (485, 533)]),
+        (25, [(150, 104), (100, 186)]), (25, [(128, 160), (128, 350)]),
+        (25, [(244, 106), (188, 156), (322, 156)]), (25, [(284, 114), (318, 156)]),
+        (25, [(228, 190), (188, 224)]), (25, [(280, 190), (320, 224)]),
+        (25, [(246, 228), (184, 286)]), (25, [(228, 264), (312, 264), (268, 314), (182, 354)]), (25, [(214, 294), (324, 354)]),
+        (25, [(101, 412), (323, 412)]), (25, [(212, 388), (212, 454)]), (25, [(136, 454), (288, 454)]),
+        (25, [(122, 495), (302, 495), (302, 536), (122, 536), (122, 495)])]
+# The surname alone, cut wide enough to read in a browser tab.
+SURNAME = [(54, [(139, 230), (501, 230)]), (54, [(139, 373), (501, 373)]), (54, [(139, 517), (501, 517)]),
+           (54, [(139, 230), (139, 517)]), (54, [(501, 230), (501, 517)]),
+           (54, [(260, 119), (260, 517)]), (54, [(380, 119), (380, 517)])]
+
+
+def carve(strokes, S=640, up=4):
+    """Flat-ended cuts of an even width, each squared off half a width past its ends."""
+    cut = np.zeros((S * up, S * up), np.uint8)
+    for w, points in strokes:
+        for a, b in zip(points, points[1:]):
+            a, b = np.array(a, float), np.array(b, float)
+            u = (b - a) / np.hypot(*(b - a)) * w / 2
+            n = np.array([-u[1], u[0]])
+            bar = np.array([a - u + n, b + u + n, b + u - n, a - u - n]) * up
+            cv2.fillPoly(cut, [bar.round().astype(np.int32)], 255)
+    return cv2.resize(cut, (S, S), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+
+
+def press(cut, seed, chips=.26, bare=.28):
+    """Ink the stone with cinnabar paste and press it on paper."""
+    S = len(cut)
     rng = np.random.default_rng(seed)
-    face = np.zeros((S, S), np.float32)
-    cv2.rectangle(face, (44, 44), (S - 44, S - 44), 1.0, -1)
-    cut = np.zeros((S, S), np.uint8)
-    w = 50
-
-    def line(*pts):
-        p = np.array(pts, np.int32)
-        cv2.polylines(cut, [p], False, 255, w, cv2.LINE_AA)
-
-    # J: a cap, a tall stem, a squared hook.
-    line((124, 134), (284, 134))
-    line((224, 134), (224, 470), (196, 502), (140, 502), (118, 474), (118, 408))
-    # Q: a squared ring with its tail carried down.
-    line((384, 134), (500, 134), (524, 158), (524, 398), (500, 424), (384, 424), (360, 398), (360, 158), (384, 134))
-    line((446, 424), (468, 502), (526, 502))
-    a = face * (1 - blur(cut.astype(np.float32) / 255, 1.5))
+    a = np.zeros((S, S), np.float32)
+    a[44:S - 44, 44:S - 44] = 1
+    a *= 1 - blur(cut, 1.2)
     # Stone chips at the edges, and paste that never prints quite evenly.
     n = fbm((S, S), 26, rng, 4)
     yy, xx = np.mgrid[0:S, 0:S].astype(np.float32)
-    k = 7
-    a = cv2.remap(a, xx + (fbm((S, S), 58, rng, 4) - .5) * k * 2, yy + (fbm((S, S), 58, rng, 4) - .5) * k * 2, cv2.INTER_LINEAR)
-    a = smoothstep(.38, .62, blur(a, 3) + (n - .5) * .34)
-    speck = smoothstep(.17, .27, fbm((S, S), 9, rng, 3))
-    a = a * (.55 + .45 * speck) * (.90 + .14 * fbm((S, S), 90, rng, 3))
-    rgba = np.dstack([np.full((S, S), 176.), np.full((S, S), 42.), np.full((S, S), 28.), np.clip(a, 0, 1) * 255])
-    im = Image.fromarray(rgba.round().astype(np.uint8), 'RGBA')
-    im.resize((320, 320), Image.LANCZOS).save(OUT / 'seal.webp', quality=86, method=6)
-    im.crop((40, 40, S - 40, S - 40)).resize((64, 64), Image.LANCZOS).save(OUT.parent / 'favicon.png')
+    dx, dy = [(fbm((S, S), 58, rng, 4) - .5) * 7 for _ in range(2)]
+    a = cv2.remap(a, xx + dx, yy + dy, cv2.INTER_LINEAR)
+    a = smoothstep(.38, .62, blur(a, 2) + (n - .5) * chips)
+    a = a * (1 - bare * (1 - smoothstep(.17, .27, fbm((S, S), 9, rng, 3)))) * (.90 + .14 * fbm((S, S), 90, rng, 3))
+    full = np.ones((S, S), np.float32)
+    rgba = np.dstack([full * 176, full * 42, full * 28, np.clip(a, 0, 1) * 255])
+    return Image.fromarray(rgba.round().astype(np.uint8), 'RGBA')
+
+
+def seal(seed=8):
+    """The name seal 曲俊吉, and the surname 曲 by itself for the small icons."""
+    im = press(carve(NAME), seed)
+    im.resize((320, 320), Image.LANCZOS).save(OUT / 'seal.webp', quality=80, alpha_quality=70, method=6)
+    im = press(carve(SURNAME), seed, chips=.16, bare=0)
+    im.crop((40, 40, 600, 600)).resize((64, 64), Image.LANCZOS).save(OUT.parent / 'favicon.png')
     touch = Image.new('RGBA', (180, 180), (238, 239, 234, 255))
     touch.alpha_composite(im.resize((164, 164), Image.LANCZOS), (8, 8))
     touch.convert('RGB').save(OUT.parent / 'apple-touch-icon.png')
