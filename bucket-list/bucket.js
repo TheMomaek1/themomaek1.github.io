@@ -15,16 +15,24 @@ box.catch(() => {});
 const bytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
 const unseal = async (key, { iv, data }) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(iv) }, key, bytes(data));
 
-// Case, punctuation, plurals and a leading "the idea of" are forgiven. lock.py does the same.
-function plain(answer) {
-  const words = answer.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, '').split(/\s+/).filter(Boolean);
-  if (words.slice(0, 3).join(' ') === 'the idea of') words.splice(0, 3);
-  return words.map((w) => w.replace(/s$/, '')).join(' ');
+// Words that carry no meaning in an answer. lock.py has the same list.
+const FILLER = new Set(`a an and any anybody anyone at but by everybody everyone for from her
+him i idea in is it me my of on one or our people person some somebody someone that the their them they thing this to us we with you your`.split(/\s+/));
+
+// The words that matter, without case, punctuation or endings.
+const plain = (answer) => answer.normalize('NFKC').toLowerCase().replace(/['\u2019]/g, '')
+  .split(/[^\p{L}\p{N}]+/u).filter((w) => w && !FILLER.has(w))
+  .map((w) => w.replace(/ies$/, 'y').replace(/(ing|ed|s)$/, ''));
+
+// Every run of one to three words, so that a longer answer may contain a known one.
+function readings(answer) {
+  const words = plain(answer).slice(0, 8);
+  return [...new Set([1, 2, 3].flatMap((n) => words.slice(n - 1).map((_, i) => words.slice(i, i + n).join(' '))))];
 }
 
-async function unlock(answer) {
+async function tryWords(words) {
   const { rounds, salt, locks, list } = await box;
-  const secret = await crypto.subtle.importKey('raw', new TextEncoder().encode(plain(answer)), 'PBKDF2', false, ['deriveKey']);
+  const secret = await crypto.subtle.importKey('raw', new TextEncoder().encode(words), 'PBKDF2', false, ['deriveKey']);
   const own = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(salt), iterations: rounds },
     secret, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
   for (const lock of locks) {
@@ -35,6 +43,8 @@ async function unlock(answer) {
   }
   return null;
 }
+
+const unlock = async (answer) => (await Promise.all(readings(answer).map(tryWords))).find(Boolean);
 
 const make = (tag, text = '', name = '') => Object.assign(document.createElement(tag), { textContent: text, className: name });
 
@@ -89,11 +99,8 @@ form.addEventListener('submit', async (event) => {
   button.disabled = true;
   said.textContent = '';
   try {
-    // Someone who knows both may well write both.
-    for (const answer of new Set([field.value, ...field.value.split(/,|\band\b/i)])) {
-      const inside = plain(answer) && await unlock(answer);
-      if (inside) return open(inside);
-    }
+    const inside = await unlock(field.value);
+    if (inside) return open(inside);
     misses += 1;
     document.getElementById('skiff').style.setProperty('--away', Math.min(misses, 6));
     said.textContent = 'That isn’t one of them. Try again.';

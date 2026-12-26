@@ -22,6 +22,7 @@ The list at `/bucket-list/` is encrypted in `bucket-list/list.json`, and either 
 pip install cryptography
 python bucket-list/lock.py open     # asks for an answer, writes bucket-list/list.txt
 python bucket-list/lock.py close    # encrypts list.txt again
+python bucket-list/lock.py add      # lets similar answers open it too
 ```
 
 Commit `list.json` only. Git ignores `list.txt`, and the answers belong nowhere in this repository.
