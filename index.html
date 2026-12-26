@@ -111,8 +111,8 @@
         <div class="text">
           <h3>Which tracker keeps up with a moving target?</h3>
           <p class="when">April 2026</p>
-          <p>I tested five trackers that need no training against a manual baseline, on all 60 sequences of the VOT2018 benchmark. That is more than 21,000 frames.</p>
-          <p>CSRT was the strongest automatic tracker, with 0.27 IoU at 35 frames per second, about twice the Kalman filter. Faster ones such as CamShift trade accuracy for speed, and I mapped how much.</p>
+          <p>I tested five trackers that need no training on all 60 VOT2018 videos. CSRT was the strongest, with 0.29 IoU at 31 frames per second, but too weak to work alone.</p>
+          <p>So I built a pipeline where a person labels a few frames and CSRT fills the gaps from both ends. In a simulation with 5% of frames labeled, it did as well as simple interpolation with twice as many labels. <a href="https://github.com/TheMomaek1/aoi-tracking-benchmark">See the code on GitHub</a></p>
         </div>
       </article>
 
