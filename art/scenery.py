@@ -252,7 +252,7 @@ def geese(ink, x, y, s, n, rng, tone=0.7):
 
 
 def willow(ink, x, y, h, rng, tone=0.9, wind=-0.10):
-    """An old willow, the tree Chinese painters plant where people say goodbye."""
+    """An old willow, long branches hanging over the bank."""
     P = lambda pts: np.array([(x + a * h, y - b * h) for a, b in pts], float)
     trunk = P([(0.040, 0.03), (-0.006, 0.11), (-0.004, 0.22), (0.032, 0.33), (0.012, 0.43), (-0.040, 0.52), (-0.058, 0.63), (-0.105, 0.73)])
     limbs = [(P([(0.030, 0.31), (0.085, 0.40), (0.105, 0.50), (0.165, 0.58), (0.185, 0.69), (0.262, 0.78)]), 0.62, 27),

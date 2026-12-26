@@ -588,9 +588,9 @@ def paper(seed=6):
     Image.fromarray(rgb).save(OUT / 'paper.webp', quality=88, method=6)
 
 
-# ----------------------------------------------------------------- farewell
+# ----------------------------------------------------------------- riverbank
 
-def farewell(seed=4):
+def riverbank(seed=4):
     """For the bucket list: someone on the bank, and a boat that is nearly gone."""
     W, H = 2400, 1400
     rng = np.random.default_rng(seed)
@@ -603,8 +603,8 @@ def farewell(seed=4):
     bank(ink, [(1480, 1262), (1640, 1212), (1840, 1176), (2050, 1140), (2230, 1128), (2400, 1104)], 230, rng)
     mourner(ink, 1775, 1206, 112, rng)
     finish(ink, rng)
-    export(ink, OUT / 'farewell.webp', (2000, 1167), quality=50, alpha=82)
-    preview(ink, HERE / '.preview-farewell.jpg', size=(1600, 933))
+    export(ink, OUT / 'riverbank.webp', (2000, 1167), quality=50, alpha=82)
+    preview(ink, HERE / '.preview-riverbank.jpg', size=(1600, 933))
     ink = sheet(360, 260)
     boat(ink, 180, 165, 120, rng)
     finish(ink, rng, feather=.5)
@@ -681,7 +681,7 @@ def seal(seed=8):
     im.resize((284, 124), Image.LANCZOS).save(OUT / 'stone.webp', quality=80, alpha_quality=80, method=6)
 
 
-ALL = {f.__name__: f for f in (seal, paper, landscape, bamboo, pond, fish, mirror, plum, audience, shore, farewell)}
+ALL = {f.__name__: f for f in (seal, paper, landscape, bamboo, pond, fish, mirror, plum, audience, shore, riverbank)}
 
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
