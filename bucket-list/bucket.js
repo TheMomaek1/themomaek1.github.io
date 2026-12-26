@@ -97,6 +97,7 @@ let misses = 0;
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   button.disabled = true;
+  document.body.classList.add('asked');
   said.textContent = '';
   try {
     const inside = await unlock(field.value);

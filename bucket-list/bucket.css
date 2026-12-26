@@ -93,8 +93,9 @@ main { padding: 0; }
   height: auto;
   opacity: calc(0.66 - var(--away) * 0.08);
   transform: translate(calc(54cqw - var(--away) * 0.9cqw - 50%), calc(66cqh - var(--away) * 0.3cqh - 50%)) scale(calc(0.37 - var(--away) * 0.035));
-  transition: transform 1.8s, opacity 1.8s;
 }
+/* Only after an answer, or the boat would sail across the page as it loads. */
+.asked .skiff { transition: transform 1.8s, opacity 1.8s; }
 /* The right one brings it back: it turns, then comes in to the bank. */
 .open .skiff { animation: back 3.4s cubic-bezier(0.45, 0.02, 0.3, 1) forwards; }
 @keyframes back {
@@ -182,5 +183,5 @@ li:nth-child(even) .done { transform: rotate(3deg); }
 
 @media (prefers-reduced-motion: reduce) {
   .blank b, .open #list, .open .skiff { animation-duration: 1ms; animation-delay: 0s; }
-  .riverbank .skiff { transition: none; }
+  .asked .skiff { transition: none; }
 }
