@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Junji Qu</title>
+  <meta name="description" content="Junji Qu studies AI and Decision Making at MIT and builds health technology at MIT CSAIL.">
+  <meta name="theme-color" content="#eeefea">
+  <meta property="og:title" content="Junji Qu">
+  <meta property="og:description" content="I build health technology at MIT CSAIL and study what machine learning models see, remember and give away.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://themomaek1.github.io/">
+  <meta property="og:image" content="https://themomaek1.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://themomaek1.github.io/">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/kaisei-tokumin-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+
+  <header class="hero">
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#study">Study</a>
+      <a href="#stage">Stage</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="hero-text">
+      <h1>Junji Qu</h1>
+      <p class="lead">I build health technology at MIT CSAIL and study what machine learning models see, remember and give away.</p>
+      <p>I finish my bachelor’s in AI and Decision Making in 2027 and stay at MIT for a Master of Engineering. I’m open to AI engineering internships.</p>
+      <p class="links"><a href="mailto:junji@mit.edu">junji@mit.edu</a> <a href="https://github.com/TheMomaek1">GitHub</a></p>
+    </div>
+
+    <div class="mountain" id="mountain" role="img" aria-label="Ink wash painting of steep peaks rising out of mist, pines on a dark cliff, and a small boat on still water.">
+      <picture><source media="(max-width: 759px)" srcset="assets/ink/mountain-far-tall.webp"><img src="assets/ink/mountain-far.webp" alt="" width="2400" height="1400"></picture>
+      <picture><source media="(max-width: 759px)" srcset="assets/ink/mountain-mid-tall.webp"><img src="assets/ink/mountain-mid.webp" alt="" width="2400" height="1400" fetchpriority="high"></picture>
+      <picture><source media="(max-width: 759px)" srcset="assets/ink/mountain-near-tall.webp"><img src="assets/ink/mountain-near.webp" alt="" width="2400" height="1400"></picture>
+    </div>
+  </header>
+
+  <main>
+    <section id="work" aria-labelledby="work-title">
+      <h2 class="key" id="work-title">Four projects, painted. <span>The ink is the scene.</span> <span class="red">The red is what software sees in it.</span></h2>
+
+      <article class="leaf bamboo">
+        <figure>
+          <div class="scene" style="--w:1200;--h:1600">
+            <img src="assets/ink/bamboo.webp" alt="Ink painting of bamboo, with a red line hopping between seven clusters of leaves." width="960" height="1280" loading="lazy">
+            <svg class="marks gaze" viewBox="0 0 1200 1600" aria-hidden="true">
+            <circle class="pop" style="--i:0" cx="335" cy="222" r="24"/>
+            <path class="draw" style="--i:1" pathLength="1" d="M359 225L450 235"/>
+            <circle class="pop" style="--i:1" cx="482" cy="238" r="32"/>
+            <path class="draw" style="--i:2" pathLength="1" d="M500 265L654 498"/>
+            <circle class="pop" style="--i:2" cx="665" cy="515" r="20"/>
+            <path class="draw" style="--i:3" pathLength="1" d="M680 502L719 468"/>
+            <circle class="pop" style="--i:3" cx="750" cy="440" r="42"/>
+            <path class="draw" style="--i:4" pathLength="1" d="M720 469L461 721"/>
+            <circle class="pop" style="--i:4" cx="437" cy="745" r="34"/>
+            <path class="draw" style="--i:5" pathLength="1" d="M403 741L277 727"/>
+            <circle class="pop" style="--i:5" cx="255" cy="725" r="22"/>
+            <path class="draw" style="--i:6" pathLength="1" d="M272 739L611 1015"/>
+            <circle class="pop" style="--i:6" cx="648" cy="1045" r="48"/>
+            </svg>
+          </div>
+          <figcaption>The path an eye might take across this painting. Bigger circles mark longer looks.</figcaption>
+        </figure>
+        <div class="text">
+          <h3>An app for cognitive health screening</h3>
+          <p class="when"><span>MIT CSAIL with Randall Davis,</span> <span>June 2025 to now</span></p>
+          <p>I designed and built a Swift app that supports preliminary cognitive health screening. It is deployed at Massachusetts General Hospital.</p>
+          <p>Patients, clinicians and test results each have their own interface. I made the app recover from crashes and work without a connection, and I’m now adding eye tracking on the iPad.</p>
+        </div>
+      </article>
+
+      <article class="leaf pond">
+        <figure>
+          <div class="scene" id="pond" style="--w:1800;--h:1160">
+            <img class="fish" src="assets/ink/fish.webp" alt="" width="840" height="392" loading="lazy">
+            <img class="water" src="assets/ink/pond.webp" alt="Ink painting of a carp among lotus leaves, seen from above, with a red tracking box around it." width="1500" height="967" loading="lazy">
+            <svg class="marks box" viewBox="0 0 1800 1160" aria-hidden="true"><rect x="772" y="306" width="476" height="318"/></svg>
+            <span class="iou" aria-hidden="true"></span>
+          </div>
+          <figcaption>A tracker that knows only where the carp was and how fast it was moving. <span class="live">Lead the carp around and watch the box fall behind. IoU is how much the two overlap.</span></figcaption>
+        </figure>
+        <div class="text">
+          <h3>Which tracker keeps up with a moving target?</h3>
+          <p class="when">April 2026</p>
+          <p>I tested five trackers that need no training against a manual interpolation baseline, on all 60 sequences of the VOT2018 benchmark. That is more than 21,000 frames.</p>
+          <p>CSRT was the strongest automatic tracker, with 0.27 IoU at 35 frames per second, about twice the Kalman filter. Faster ones such as CamShift trade accuracy for speed, and I mapped how much.</p>
+        </div>
+      </article>
+
+      <article class="leaf mirror">
+        <figure>
+          <div class="scene" style="--w:1400;--h:1400">
+            <img src="assets/ink/mirror.webp" alt="Ink painting on a round fan: a mountain and its reflection, with red lines joining points on the ridge to the same points in the water." width="1200" height="1200" loading="lazy">
+            <svg class="marks pairs" viewBox="0 0 1400 1400" aria-hidden="true">
+            <circle class="pop" style="--i:0" cx="430" cy="564" r="9"/><path class="draw" style="--i:0" pathLength="1" d="M430 573V887"/><circle class="pop late" style="--i:0" cx="430" cy="896" r="9"/>
+            <circle class="pop" style="--i:1" cx="461" cy="370" r="9"/><path class="draw" style="--i:1" pathLength="1" d="M461 379V1081"/><circle class="pop late" style="--i:1" cx="461" cy="1090" r="9"/>
+            <circle class="pop" style="--i:2" cx="560" cy="469" r="9"/><path class="draw" style="--i:2" pathLength="1" d="M560 478V982"/><circle class="pop late" style="--i:2" cx="560" cy="991" r="9"/>
+            <circle class="pop" style="--i:3" cx="623" cy="309" r="9"/><path class="draw" style="--i:3" pathLength="1" d="M623 318V1142"/><circle class="pop late" style="--i:3" cx="623" cy="1151" r="9"/>
+            <circle class="pop" style="--i:4" cx="700" cy="173" r="9"/><path class="draw" style="--i:4" pathLength="1" d="M700 182V1278"/><circle class="pop late" style="--i:4" cx="700" cy="1287" r="9"/>
+            <circle class="pop" style="--i:5" cx="785" cy="332" r="9"/><path class="draw" style="--i:5" pathLength="1" d="M785 341V1119"/><circle class="pop late" style="--i:5" cx="785" cy="1128" r="9"/>
+            <circle class="pop" style="--i:6" cx="940" cy="360" r="9"/><path class="draw" style="--i:6" pathLength="1" d="M940 369V1091"/><circle class="pop late" style="--i:6" cx="940" cy="1100" r="9"/>
+            <circle class="pop" style="--i:7" cx="1005" cy="398" r="9"/><path class="draw" style="--i:7" pathLength="1" d="M1005 407V1053"/><circle class="pop late" style="--i:7" cx="1005" cy="1062" r="9"/>
+            </svg>
+          </div>
+          <figcaption>Each point on the ridge, found again in its reflection.</figcaption>
+        </figure>
+        <div class="text">
+          <h3>BERT’s hidden states give the text away</h3>
+          <p class="when">December 2025</p>
+          <p>A language model turns words into vectors, and those vectors are often treated as if nobody could read them. I trained transformer probes to turn BERT-base’s hidden states back into the words that went in.</p>
+          <p>They recovered 99.998% of tokens. Anyone who keeps embeddings in a vector database is keeping something very close to the original text.</p>
+        </div>
+      </article>
+
+      <article class="leaf plum">
+        <figure>
+          <div class="scene" style="--w:2400;--h:1000">
+            <img src="assets/ink/plum.webp" alt="Ink painting of a long plum branch in blossom, with one red route running along the wood from flower to flower." width="2000" height="833" loading="lazy">
+            <svg class="marks route" viewBox="0 0 2400 1000" aria-hidden="true">
+            <path class="draw bed" style="--from:0.032;--span:0.115" pathLength="1" d="M416 242L423 259L434 274L449 285L465 295L481 304L496 314L510 326L524 338L538 351L551 364L560 371L560 389L564 407L571 424L577 442"/>
+            <path class="draw" style="--from:0.032;--span:0.115" pathLength="1" d="M416 242L423 259L434 274L449 285L465 295L481 304L496 314L510 326L524 338L538 351L551 364L560 371L560 389L564 407L571 424L577 442"/>
+            <path class="draw bed" style="--from:0.201;--span:0.099" pathLength="1" d="M572 558L563 573L555 590L547 607L540 623L532 640L525 657L520 668L537 662L555 659L573 658L591 658L609 656L627 654"/>
+            <path class="draw" style="--from:0.201;--span:0.099" pathLength="1" d="M572 558L563 573L555 590L547 607L540 623L532 640L525 657L520 668L537 662L555 659L573 658L591 658L609 656L627 654"/>
+            <path class="draw bed" style="--from:0.362;--span:0.214" pathLength="1" d="M754 595L767 582L781 571L795 559L809 548L824 536L839 527L856 521L874 520L892 525L908 532L925 540L942 546L959 550L977 553L995 555L1014 556L1032 557L1050 558L1068 559L1080 560L1097 553L1114 547L1130 540L1147 534L1164 526L1180 519L1196 509L1211 500"/>
+            <path class="draw" style="--from:0.362;--span:0.214" pathLength="1" d="M754 595L767 582L781 571L795 559L809 548L824 536L839 527L856 521L874 520L892 525L908 532L925 540L942 546L959 550L977 553L995 555L1014 556L1032 557L1050 558L1068 559L1080 560L1097 553L1114 547L1130 540L1147 534L1164 526L1180 519L1196 509L1211 500"/>
+            <path class="draw bed" style="--from:0.638;--span:0.116" pathLength="1" d="M1344 494L1361 498L1379 502L1396 505L1414 508L1432 510L1450 509L1468 506L1485 499L1501 491L1516 481L1531 471L1547 462L1563 453L1579 445L1594 436"/>
+            <path class="draw" style="--from:0.638;--span:0.116" pathLength="1" d="M1344 494L1361 498L1379 502L1396 505L1414 508L1432 510L1450 509L1468 506L1485 499L1501 491L1516 481L1531 471L1547 462L1563 453L1579 445L1594 436"/>
+            <path class="draw bed" style="--from:0.813;--span:0.093" pathLength="1" d="M1689 468L1698 484L1708 500L1718 515L1729 529L1741 543L1754 556L1769 565L1786 572L1804 577L1822 581L1839 585L1857 590"/>
+            <path class="draw" style="--from:0.813;--span:0.093" pathLength="1" d="M1689 468L1698 484L1708 500L1718 515L1729 529L1741 543L1754 556L1769 565L1786 572L1804 577L1822 581L1839 585L1857 590"/>
+            <path class="draw bed" style="--from:0.969;--span:0.008" pathLength="1" d="M1977 663L1990 675"/>
+            <path class="draw" style="--from:0.969;--span:0.008" pathLength="1" d="M1977 663L1990 675"/>
+            <circle class="pop" style="--from:0.000" cx="400" cy="170" r="60"/>
+            <circle class="pop" style="--from:0.170" cx="600" cy="500" r="60"/>
+            <circle class="pop" style="--from:0.331" cx="700" cy="632" r="60"/>
+            <circle class="pop" style="--from:0.607" cx="1270" cy="470" r="60"/>
+            <circle class="pop" style="--from:0.785" cx="1660" cy="408" r="60"/>
+            <circle class="pop" style="--from:0.938" cx="1925" cy="610" r="60"/>
+            <circle class="pop" style="--from:1.000" cx="2040" cy="720" r="60"/>
+            </svg>
+          </div>
+          <figcaption>One trip through the network. Blossoms are stations.</figcaption>
+        </figure>
+        <div class="text">
+          <h3>Shorter waits on the New York City subway</h3>
+          <p class="when">Team project, November 2025</p>
+          <p>We wrote a mixed-integer linear program that decides how often each subway line should run at rush hour, and compared its answer with the published schedule.</p>
+          <p>Built in Julia with Gurobi on the city’s transit and ridership data, it found the bottlenecks in the current schedule and cut the model’s disutility by 17%. <a href="https://github.com/TheMomaek1/New-York-City-Subway-Routing-Optimization">See the code on GitHub</a></p>
+        </div>
+      </article>
+    </section>
+
+    <section id="study" aria-labelledby="study-title">
+      <h2 id="study-title">Study</h2>
+      <dl>
+        <div><dt>Master of Engineering</dt><dd>Electrical Engineering and Computer Science, MIT. Admitted, finishing May 2028.</dd></div>
+        <div><dt>Bachelor of Science</dt><dd>Artificial Intelligence and Decision Making, MIT. Finishing May 2027, GPA 4.8 out of 5.0.</dd></div>
+        <div><dt>Courses</dt><dd>Natural language processing, machine learning, deep learning, optimization, advances in computer vision</dd></div>
+        <div><dt>Programming</dt><dd>Python, C and assembly, Swift, Julia, JavaScript, HTML, CSS</dd></div>
+        <div><dt>Tools</dt><dd>PyTorch, NumPy, OpenCV, Git, Gurobi</dd></div>
+        <div><dt>Languages</dt><dd>Mandarin Chinese (native), German (limited)</dd></div>
+      </dl>
+    </section>
+
+    <section id="stage" aria-labelledby="stage-title">
+      <div class="text">
+        <h2 id="stage-title">Stage</h2>
+        <p>I act with the Wuming Theater Club and serve as its vice president. We rehearse more than eight hours a week and play to audiences of 250 or more.</p>
+      </div>
+      <figure>
+        <img src="assets/ink/audience.webp" alt="Ink painting of a robed actor on a bare stage, facing seven curved rows of people." width="1800" height="675" loading="lazy">
+        <figcaption class="plain">250 people, one touch of the brush each.</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer id="contact" aria-labelledby="contact-title">
+    <div class="text">
+      <h2 id="contact-title">Write to me</h2>
+      <p class="mail"><a href="mailto:junji@mit.edu">junji@mit.edu</a></p>
+      <p><a href="https://github.com/TheMomaek1">TheMomaek1 on GitHub</a></p>
+    </div>
+    <img class="seal" src="assets/ink/seal.webp" alt="Red seal with the letters J and Q" width="320" height="320" loading="lazy">
+    <img class="shore" src="assets/ink/shore.webp" alt="" width="2000" height="517" loading="lazy">
+  </footer>
+</body>
+</html>

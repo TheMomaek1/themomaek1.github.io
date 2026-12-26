@@ -1,0 +1,361 @@
+@font-face {
+  font-family: "Kaisei Tokumin";
+  src: url("assets/fonts/kaisei-tokumin-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("assets/fonts/alegreya-sans-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("assets/fonts/alegreya-sans-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+/* Ink is said to hold five colours: burnt, dense, heavy, light and clear. */
+:root {
+  --paper: #eeefea;
+  --burnt: #17191b;
+  --dense: #33393c;
+  --heavy: #545d61;
+  --light: #98a1a3;
+  --clear: #d3d7d3;
+  --cinnabar: #b02a1c;
+
+  --display: "Kaisei Tokumin", "Songti SC", "Noto Serif", serif;
+  --body: "Alegreya Sans", "Gill Sans", "Segoe UI", sans-serif;
+
+  --margin: clamp(20px, 5.5vw, 88px);
+  --page: 1240px;
+  --edge: max(var(--margin), calc((100vw - var(--page)) / 2));
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--paper) url("assets/ink/paper.webp");
+  color: var(--burnt);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font: 400 1.25rem/1.55 var(--body);
+  overflow-x: clip;
+}
+
+h1, h2, h3, p, figure, dl, dd { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 1.5rem + 1.7vw, 3rem); line-height: 1.2; }
+h3 { font-size: clamp(1.6rem, 1.3rem + 1.05vw, 2.25rem); line-height: 1.25; }
+p { text-wrap: pretty; }
+img { display: block; max-width: 100%; height: auto; }
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--light);
+  text-underline-offset: 0.22em;
+}
+a:hover { text-decoration-thickness: 2px; text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--cinnabar); outline-offset: 4px; }
+::selection { background: var(--dense); color: var(--paper); }
+
+.skip {
+  position: absolute;
+  left: var(--margin);
+  top: -4rem;
+  z-index: 5;
+  padding: 0.4rem 0.8rem;
+  background: var(--burnt);
+  color: var(--paper);
+}
+.skip:focus { top: 1rem; }
+
+/* ---------- Opening landscape ---------- */
+
+.hero {
+  position: relative;
+  min-height: clamp(620px, 100svh, 64vw);
+  padding: 0 var(--edge);
+  overflow: clip;
+}
+
+.hero nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: clamp(1.1rem, 2.4vw, 2.2rem);
+  padding-top: 1.6rem;
+}
+.hero nav a { padding: 0.35rem 0; text-decoration-color: transparent; }
+.hero nav a:hover { text-decoration-color: currentColor; }
+
+.hero-text {
+  position: relative;
+  z-index: 2;
+  max-width: 28rem;
+  margin-top: clamp(2.5rem, 11svh, 8rem);
+}
+.hero h1 {
+  font-size: clamp(4rem, 8.1vw, 8.4rem);
+  line-height: 1;
+  white-space: nowrap;
+  margin-left: -0.03em;
+}
+.hero .lead {
+  margin-top: 1.6rem;
+  font-size: 1.5rem;
+  line-height: 1.42;
+}
+.hero .lead + p { margin-top: 0.9rem; color: var(--dense); }
+.links { display: flex; gap: 1.6rem; margin-top: 1.1rem; }
+
+.mountain {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(100%, calc(max(100svh, 620px) * 12 / 7));
+  aspect-ratio: 12 / 7;
+  mask-image: linear-gradient(to right, transparent, #000 16%);
+}
+.mountain img,
+.mountain canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mountain.painting img { visibility: hidden; }
+
+/* ---------- Work ---------- */
+
+main { padding: 0 var(--edge); }
+
+.key {
+  max-width: 21em;
+  margin: clamp(5rem, 13vh, 9rem) 0 clamp(4rem, 11vh, 8rem);
+}
+.key span { display: block; }
+.key .red { color: var(--cinnabar); }
+
+.leaf {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: clamp(16px, 2vw, 28px);
+  margin-bottom: clamp(7rem, 19vh, 13rem);
+}
+.leaf .text > p + p { margin-top: 0.8rem; }
+.leaf .text p { max-width: 33rem; }
+.leaf .when { margin: 0.5rem 0 1.3rem; color: var(--heavy); }
+.leaf .when span { display: inline-block; }
+
+.scene { position: relative; aspect-ratio: var(--w) / var(--h); }
+.scene > img, .scene > svg, .scene > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+figcaption {
+  position: relative;
+  max-width: 34rem;
+  margin-top: 1rem;
+  padding-left: 2.1rem;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  color: var(--heavy);
+  text-wrap: balance;
+}
+/* The key for the red line. */
+figcaption::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+  width: 1.4rem;
+  height: 2px;
+  background: var(--cinnabar);
+}
+figcaption.plain { padding-left: 0; }
+figcaption.plain::before { content: none; }
+
+.bamboo figure { grid-column: 1 / 7; margin-left: -2vw; }
+.bamboo .text { grid-column: 7 / 13; padding-top: clamp(3rem, 14vw, 13rem); }
+.bamboo figcaption { margin-left: 2vw; }
+
+.pond { position: relative; }
+.pond figure { grid-column: 1 / -1; }
+.pond .scene { touch-action: pan-y; }
+.pond .text { position: absolute; left: 0; bottom: 5.6rem; width: 41%; }
+.pond figcaption { margin-left: auto; max-width: 31rem; }
+.scene .fish {
+  width: 31%;
+  height: auto;
+  inset: 28.5% auto auto 41%;
+  transform: rotate(-24deg);
+}
+
+.mirror figure { grid-column: 6 / 13; grid-row: 1; margin-right: -2vw; }
+.mirror .text { grid-column: 1 / 6; grid-row: 1; align-self: center; }
+
+.plum figure { grid-column: 1 / -1; margin-inline: calc(-1 * var(--edge)); }
+.plum figcaption { margin: 0.4rem 0 0 var(--edge); max-width: 26rem; }
+.plum .text { grid-column: 7 / 13; margin-top: -2.4rem; }
+
+/* ---------- What software sees ---------- */
+
+.marks { overflow: visible; pointer-events: none; }
+.marks path, .marks circle, .marks rect {
+  fill: none;
+  stroke: var(--cinnabar);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+.pairs path { stroke-width: 1px; }
+/* On dark wood the line needs a margin of bare paper, as on a transit map. */
+.marks .bed { stroke: var(--paper); stroke-width: 6px; opacity: 0.82; }
+
+.js .marks .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.js .marks .pop { opacity: 0; }
+.js .marks.seen .draw { stroke-dashoffset: 0; }
+.js .marks.seen .pop { opacity: 1; }
+
+.gaze { --beat: 0.34s; }
+.gaze .draw { transition: stroke-dashoffset 0.16s linear calc(var(--i) * var(--beat) - 0.16s); }
+.gaze .pop { transition: opacity 0.12s linear calc(var(--i) * var(--beat)); }
+
+.pairs { --beat: 0.11s; }
+.pairs .pop { transition: opacity 0.1s linear calc(var(--i) * var(--beat)); }
+.pairs .draw { transition: stroke-dashoffset 0.7s cubic-bezier(0.5, 0, 0.2, 1) calc(var(--i) * var(--beat)); }
+.pairs .late { transition-delay: calc(var(--i) * var(--beat) + 0.6s); }
+
+.route { --trip: 2.6s; }
+.route .draw { transition: stroke-dashoffset calc(var(--span) * var(--trip)) linear calc(var(--from) * var(--trip)); }
+.route .pop { transition: opacity 0.12s linear calc(var(--from) * var(--trip)); }
+
+.iou {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--cinnabar);
+  font-size: 1.0625rem;
+  line-height: 1;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.live { display: none; }
+.swimming .live { display: inline; }
+.swimming .fish { display: none; }
+
+/* ---------- Study ---------- */
+
+#study { margin-bottom: clamp(7rem, 19vh, 13rem); }
+#study dl { margin-top: 2rem; }
+#study dl > div {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: clamp(16px, 2vw, 28px);
+  padding: 0.55rem 0;
+}
+#study dt { grid-column: 1 / 4; color: var(--heavy); }
+#study dd { grid-column: 4 / 11; }
+
+/* ---------- Stage ---------- */
+
+#stage .text p { max-width: 33rem; margin-top: 1rem; }
+#stage figure { margin-top: clamp(1rem, 2vw, 2rem); }
+#stage figure img { width: 100%; }
+#stage figcaption { margin-inline: auto; width: fit-content; }
+
+/* ---------- Closing shore ---------- */
+
+footer {
+  position: relative;
+  margin-top: clamp(7rem, 19vh, 13rem);
+  padding: 0 var(--edge);
+  overflow: clip;
+}
+footer .text { position: relative; z-index: 1; }
+footer .mail {
+  margin: 0.9rem 0 0.7rem;
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 1.3rem + 1.05vw, 2.25rem);
+}
+footer .seal {
+  position: absolute;
+  top: 0.4rem;
+  right: var(--edge);
+  width: clamp(76px, 8vw, 108px);
+  z-index: 1;
+}
+footer .shore {
+  width: calc(100% + 2 * var(--edge));
+  max-width: none;
+  margin: clamp(-5rem, -4vw, -1rem) calc(-1 * var(--edge) - 1px) 0;
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 1239px) {
+  .pond .text { position: static; width: auto; grid-column: 1 / 11; margin-bottom: 1.5rem; }
+  .pond figure { order: 2; }
+  .pond figcaption { margin-left: 0; }
+}
+
+/* No room beside the mountain: the words go above it. */
+@media (max-width: 999px) {
+  .hero { min-height: 0; }
+  .hero-text { max-width: 34rem; margin-top: 3rem; }
+  .hero h1 { font-size: clamp(5rem, 14vw, 8rem); }
+  .mountain {
+    position: relative;
+    width: auto;
+    margin: -1rem calc(-1 * var(--edge)) 0;
+    mask-image: none;
+  }
+}
+
+@media (max-width: 759px) {
+  body { font-size: 1.1875rem; }
+
+  .hero nav { padding-top: 1rem; }
+  .hero-text { margin-top: 2.6rem; }
+  .hero h1 { font-size: clamp(3.6rem, 21vw, 6rem); }
+  .hero .lead { margin-top: 1.1rem; font-size: 1.375rem; }
+  .mountain { margin-top: 0.4rem; aspect-ratio: 1100 / 1340; }
+
+  .leaf { display: flex; flex-direction: column; gap: 1.8rem; }
+  .leaf .text { order: 1; padding: 0; margin: 0; }
+  .leaf figure { order: 2; }
+
+  .bamboo figure { margin: 0; }
+  .bamboo figcaption { margin-left: 0; }
+  .mirror figure { margin: 0 calc(-0.5 * var(--edge)); }
+  .mirror figcaption { margin-left: calc(0.5 * var(--edge)); }
+
+  .pond figure { margin: 0 calc(-1 * var(--edge)); overflow: clip; }
+  .pond .scene { width: 150%; margin-left: -50%; }
+  .pond figcaption, .plum figcaption { margin: 1rem var(--edge) 0; }
+
+  .plum figure { overflow: clip; }
+  .plum .scene { width: 185%; margin-left: -18%; }
+
+  #study dl > div { display: block; padding: 0.6rem 0; }
+
+  #stage figure { margin-inline: calc(-1 * var(--edge)); overflow: clip; }
+  #stage figure img { width: 150%; max-width: none; margin-left: -25%; }
+  #stage figcaption { padding: 0 var(--edge); }
+
+  footer .shore { width: 190%; margin-left: -70%; margin-top: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marks * { transition: none !important; }
+}
+
+@media print {
+  .hero { min-height: 0; }
+  .js .marks .draw { stroke-dashoffset: 0; }
+  .js .marks .pop { opacity: 1; }
+}
