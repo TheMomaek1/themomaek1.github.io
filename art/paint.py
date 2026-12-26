@@ -17,7 +17,7 @@ from PIL import Image
 
 from ink import (Hatch, blur, curve, dab, export, fbm, finish, glaze, lift, noise1, preview,
                  smoothstep, stroke, wash)
-from scenery import boat, column, far_range, geese, pine, ripples
+from scenery import bank, boat, column, far_range, geese, mourner, pine, ripples, willow
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / 'assets' / 'ink'
@@ -588,6 +588,34 @@ def paper(seed=6):
     Image.fromarray(rgb).save(OUT / 'paper.webp', quality=88, method=6)
 
 
+# ----------------------------------------------------------------- farewell
+
+def farewell(seed=4):
+    """For the bucket list: someone on the bank, and a boat that is nearly gone."""
+    W, H = 2400, 1400
+    rng = np.random.default_rng(seed)
+    ink = sheet(W, H)
+    far_range(ink, 560, 800, .13, rng, period=520, x0=.40, x1=1.1)
+    far_range(ink, 660, 850, .20, rng, period=380, x0=.55, x1=1.2)
+    ink *= smoothstep(880, 1560, np.arange(W))
+    ripples(ink, 250, 1650, 930, 1330, 40, rng, tone=.30)
+    willow(ink, 2120, 1170, 1030, rng)
+    bank(ink, [(1480, 1262), (1640, 1212), (1840, 1176), (2050, 1140), (2230, 1128), (2400, 1104)], 230, rng)
+    mourner(ink, 1775, 1206, 112, rng)
+    finish(ink, rng)
+    export(ink, OUT / 'farewell.webp', (2000, 1167), quality=50, alpha=82)
+    preview(ink, HERE / '.preview-farewell.jpg', size=(1600, 933))
+    ink = sheet(360, 260)
+    boat(ink, 180, 165, 120, rng)
+    finish(ink, rng, feather=.5)
+    export(ink, OUT / 'skiff.webp', quality=80)
+    # A single dry stroke, for the words left out of the question.
+    ink = sheet(700, 44)
+    stroke(ink, [(10, 24), (180, 21), (420, 25), (690, 20)], [4, 9, 8, 9, 3], rng, tone=.92, dry=.5, rough=.35, load=.1)
+    finish(ink, rng, feather=.4, bloom=0)
+    export(ink, OUT / 'dash.webp', quality=80)
+
+
 # --------------------------------------------------------------------- seal
 
 # Knife strokes on a 640 grid. A name seal is read from the top right: 曲 fills
@@ -622,25 +650,25 @@ def carve(strokes, S=640, up=4):
 
 def press(cut, seed, chips=.26, bare=.28):
     """Ink the stone with cinnabar paste and press it on paper."""
-    S = len(cut)
+    H, W = size = cut.shape
     rng = np.random.default_rng(seed)
-    a = np.zeros((S, S), np.float32)
-    a[44:S - 44, 44:S - 44] = 1
+    a = np.zeros(size, np.float32)
+    a[44:H - 44, 44:W - 44] = 1
     a *= 1 - blur(cut, 1.2)
     # Stone chips at the edges, and paste that never prints quite evenly.
-    n = fbm((S, S), 26, rng, 4)
-    yy, xx = np.mgrid[0:S, 0:S].astype(np.float32)
-    dx, dy = [(fbm((S, S), 58, rng, 4) - .5) * 7 for _ in range(2)]
+    n = fbm(size, 26, rng, 4)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    dx, dy = [(fbm(size, 58, rng, 4) - .5) * 7 for _ in range(2)]
     a = cv2.remap(a, xx + dx, yy + dy, cv2.INTER_LINEAR)
     a = smoothstep(.38, .62, blur(a, 2) + (n - .5) * chips)
-    a = a * (1 - bare * (1 - smoothstep(.17, .27, fbm((S, S), 9, rng, 3)))) * (.90 + .14 * fbm((S, S), 90, rng, 3))
-    full = np.ones((S, S), np.float32)
+    a = a * (1 - bare * (1 - smoothstep(.17, .27, fbm(size, 9, rng, 3)))) * (.90 + .14 * fbm(size, 90, rng, 3))
+    full = np.ones(size, np.float32)
     rgba = np.dstack([full * 176, full * 42, full * 28, np.clip(a, 0, 1) * 255])
     return Image.fromarray(rgba.round().astype(np.uint8), 'RGBA')
 
 
 def seal(seed=8):
-    """The name seal 曲俊吉, and the surname 曲 by itself for the small icons."""
+    """The name seal 曲俊吉, the surname 曲 by itself for small sizes, and a blank stone."""
     im = press(carve(NAME), seed)
     im.resize((320, 320), Image.LANCZOS).save(OUT / 'seal.webp', quality=80, alpha_quality=70, method=6)
     im = press(carve(SURNAME), seed, chips=.16, bare=0)
@@ -648,9 +676,12 @@ def seal(seed=8):
     touch = Image.new('RGBA', (180, 180), (238, 239, 234, 255))
     touch.alpha_composite(im.resize((164, 164), Image.LANCZOS), (8, 8))
     touch.convert('RGB').save(OUT.parent / 'apple-touch-icon.png')
+    # An uncut stone, for the button that opens the bucket list.
+    im = press(np.zeros((320, 640), np.float32), seed, chips=.22, bare=0).crop((36, 36, 604, 284))
+    im.resize((284, 124), Image.LANCZOS).save(OUT / 'stone.webp', quality=80, alpha_quality=80, method=6)
 
 
-ALL = {f.__name__: f for f in (seal, paper, landscape, bamboo, pond, fish, mirror, plum, audience, shore)}
+ALL = {f.__name__: f for f in (seal, paper, landscape, bamboo, pond, fish, mirror, plum, audience, shore, farewell)}
 
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)

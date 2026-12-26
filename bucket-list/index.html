@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bucket list, Junji Qu</title>
+  <meta name="description" content="Junji Qu’s bucket list, behind a question.">
+  <meta name="theme-color" content="#eeefea">
+  <link rel="canonical" href="https://themomaek1.github.io/bucket-list/">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/kaisei-tokumin-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="bucket.css">
+  <script type="module" src="bucket.js"></script>
+</head>
+<body>
+  <a class="skip" href="#answer">Skip to the question</a>
+
+  <main>
+  <section class="gate">
+    <nav aria-label="Site"><a href="../">Junji Qu</a></nav>
+
+    <div class="ask">
+      <h1>The two things I&nbsp;hate most in life</h1>
+      <p>One is <span class="blank first end"></span>.</p>
+      <p>The other is the idea of <span class="blank"></span> <span class="blank"></span> <span class="blank short"></span> <span class="blank short"></span> <span class="blank mid"></span> <span class="blank mid end"></span>.</p>
+
+      <p class="said" id="said" role="status"></p>
+      <form id="lock">
+        <label for="answer">Name either one to open my bucket list</label>
+        <div class="line">
+          <input id="answer" name="answer" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" required>
+          <button>Open</button>
+        </div>
+      </form>
+      <noscript><p class="said">The list needs JavaScript to open.</p></noscript>
+    </div>
+
+    <div class="farewell" role="img" aria-label="Ink wash painting of someone in a long robe standing under a willow, watching a small boat far out on the water.">
+      <div class="scene">
+        <img src="../assets/ink/farewell.webp" alt="" width="2000" height="1167">
+        <img class="skiff" id="skiff" src="../assets/ink/skiff.webp" alt="" width="360" height="260">
+      </div>
+    </div>
+  </section>
+
+  <section id="list" tabindex="-1" aria-labelledby="list-title" hidden>
+    <h2 id="list-title">Bucket list</h2>
+    <p class="legend">A red seal means it’s done.</p>
+  </section>
+  </main>
+</body>
+</html>

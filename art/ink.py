@@ -230,11 +230,11 @@ def to_rgba(ink):
     return np.dstack([rgb, a * 255]).round().astype(np.uint8)
 
 
-def export(ink, path, size=None, quality=72):
+def export(ink, path, size=None, quality=72, alpha=None):
     im = Image.fromarray(to_rgba(ink), 'RGBA')
     if size:
         im = im.resize(size, Image.LANCZOS)
-    im.save(path, 'WEBP', quality=quality, alpha_quality=quality, method=6)
+    im.save(path, 'WEBP', quality=quality, alpha_quality=alpha or quality, method=6)
 
 
 def preview(layers, path, paper=(238, 239, 234), size=None):

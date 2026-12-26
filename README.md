@@ -14,6 +14,18 @@ Then open http://localhost:8000. Opening `index.html` straight from disk shows t
 
 Everything is in `index.html`. Colours and type sizes are at the top of `style.css`.
 
+## Change the bucket list
+
+The list at `/bucket-list/` is encrypted in `bucket-list/list.json`, and either answer to the question on that page opens it. To edit it:
+
+```bash
+pip install cryptography
+python bucket-list/lock.py open     # asks for an answer, writes bucket-list/list.txt
+python bucket-list/lock.py close    # encrypts list.txt again
+```
+
+Commit `list.json` only. Git ignores `list.txt`, and the answers belong nowhere in this repository.
+
 ## Repaint the pictures
 
 ```bash
